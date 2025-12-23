@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowchart Sistem Absensi Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .tabs-trigger {
+      @apply py-2 px-4 text-sm font-medium rounded-md text-gray-600 transition-all;
+    }
+    .tabs-trigger.active {
+      @apply bg-white text-gray-900 shadow-sm;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Flowchart Sistem Absensi Digital</h1>
+        <p class="text-sm text-gray-600 mt-1">Dokumentasi lengkap alur sistem untuk laporan penelitian</p>
+      </div>
+      <button class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium hover:bg-gray-50 transition">
+        Kembali ke Dashboard
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto p-4 space-y-8">
+
+    <!-- Tabs Navigation -->
+    <div class="bg-gray-100 p-1 rounded-lg inline-flex flex-wrap gap-1">
+      <button onclick="switchTab('overview')"    id="btn-overview"    class="tabs-trigger active">Overview</button>
+      <button onclick="switchTab('auth')"        id="btn-auth"        class="tabs-trigger">Autentikasi</button>
+      <button onclick="switchTab('student')"     id="btn-student"     class="tabs-trigger">Mahasiswa</button>
+      <button onclick="switchTab('lecturer')"    id="btn-lecturer"    class="tabs-trigger">Dosen</button>
+      <button onclick="switchTab('admin')"       id="btn-admin"       class="tabs-trigger">BAAK</button>
+      <button onclick="switchTab('integration')" id="btn-integration" class="tabs-trigger">Integrasi</button>
+    </div>
+
+    <!-- Tab: Overview -->
+    <section id="overview" class="tab-content active">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900">Flowchart 1: Arsitektur Sistem Keseluruhan</h2>
+            <p class="text-sm text-gray-500 mt-1">Gambaran umum sistem absensi digital terintegrasi</p>
+          </div>
+          <button class="bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-gray-800 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Export PNG
+          </button>
+        </div>
+
+        <div class="p-8">
+          <div class="max-w-4xl mx-auto space-y-12">
+
+            <!-- Layer Pengguna -->
+            <div>
+              <p class="text-center mb-4 text-sm font-medium text-gray-600">Layer Pengguna</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-blue-100 p-6 rounded-lg text-center border border-blue-200">
+                  <i data-lucide="user" class="w-10 h-10 mx-auto mb-3 text-blue-600"></i>
+                  <div class="font-bold text-gray-800">Mahasiswa</div>
+                  <div class="text-xs text-gray-600 mt-1">Absensi Mandiri</div>
+                </div>
+                <div class="bg-green-100 p-6 rounded-lg text-center border border-green-200">
+                  <i data-lucide="users" class="w-10 h-10 mx-auto mb-3 text-green-600"></i>
+                  <div class="font-bold text-gray-800">Dosen</div>
+                  <div class="text-xs text-gray-600 mt-1">Monitoring</div>
+                </div>
+                <div class="bg-purple-100 p-6 rounded-lg text-center border border-purple-200">
+                  <i data-lucide="bar-chart-3" class="w-10 h-10 mx-auto mb-3 text-purple-600"></i>
+                  <div class="font-bold text-gray-800">BAAK</div>
+                  <div class="text-xs text-gray-600 mt-1">Administrasi</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <!-- Layer Validasi -->
+            <div>
+              <p class="text-center mb-4 text-sm font-medium text-gray-600">Layer Validasi</p>
+              <div class="bg-gradient-to-r from-blue-50 to-green-50 p-8 rounded-xl border border-gray-200">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                  <div>
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+                      <i data-lucide="map-pin" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <div class="font-semibold text-gray-800">GPS Geo-fence</div>
+                    <div class="text-xs text-gray-600 mt-2">Validasi lokasi di area kampus</div>
+                  </div>
+                  <div>
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+                      <i data-lucide="wifi" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <div class="font-semibold text-gray-800">Network Check</div>
+                    <div class="text-xs text-gray-600 mt-2">Verifikasi WiFi kampus</div>
+                  </div>
+                  <div>
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+                      <i data-lucide="check-circle-2" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <div class="font-semibold text-gray-800">SSO Auth</div>
+                    <div class="text-xs text-gray-600 mt-2">Autentikasi terintegrasi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <!-- Layer Backend -->
+            <div>
+              <p class="text-center mb-4 text-sm font-medium text-gray-600">Layer Backend</p>
+              <div class="bg-gray-900 text-white p-8 rounded-xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center">
+                  <div>
+                    <i data-lucide="database" class="w-12 h-12 mx-auto mb-4 text-blue-400"></i>
+                    <div class="font-bold text-lg">Database Server</div>
+                    <div class="text-sm text-gray-400 mt-2">Penyimpanan data kehadiran</div>
+                  </div>
+                  <div>
+                    <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-4 text-green-400"></i>
+                    <div class="font-bold text-lg">API Gateway</div>
+                    <div class="text-sm text-gray-400 mt-2">REST API & WebSocket</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <!-- Layer Integrasi -->
+            <div>
+              <p class="text-center mb-4 text-sm font-medium text-gray-600">Layer Integrasi</p>
+              <div class="bg-orange-100 p-8 rounded-xl text-center border border-orange-200">
+                <i data-lucide="database" class="w-16 h-16 mx-auto mb-4 text-orange-600"></i>
+                <div class="font-bold text-2xl text-gray-800">SIAKAD</div>
+                <div class="text-base text-gray-700 mt-2 font-medium">Sistem Informasi Akademik Kampus</div>
+                <div class="text-sm text-gray-600 mt-4">Sinkronisasi otomatis data kehadiran mahasiswa</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Autentikasi -->
+    <section id="auth" class="tab-content">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900">Flowchart 2: Proses Autentikasi & Login</h2>
+            <p class="text-sm text-gray-500 mt-1">Alur login untuk tiga role pengguna (Mahasiswa, Dosen, BAAK)</p>
+          </div>
+          <button class="bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-gray-800 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Export PNG
+          </button>
+        </div>
+
+        <div class="p-8">
+          <div class="max-w-3xl mx-auto space-y-8">
+
+            <div class="flex justify-center">
+              <div class="bg-green-500 text-white px-10 py-4 rounded-full font-bold text-lg shadow-lg">
+                START
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <div class="bg-blue-100 p-6 rounded-xl text-center border border-blue-200">
+              <div class="font-bold text-blue-900 text-lg">Tampilkan Halaman Login</div>
+              <div class="text-sm text-blue-700 mt-2 italic">Pilih role: Mahasiswa / Dosen / BAAK</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <div class="bg-blue-100 p-6 rounded-xl text-center border border-blue-200">
+              <div class="font-bold text-blue-900 text-lg">Input Kredensial</div>
+              <div class="text-sm text-blue-700 mt-2 italic">NIM / NIK / ID Admin + Password</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400 shadow-md">
+              <div class="font-bold text-yellow-900 text-lg">Validasi SSO</div>
+              <div class="text-sm text-yellow-800 mt-2">Cek kredensial di database</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
+              <div class="flex flex-col items-center space-y-6">
+                <div class="text-sm font-bold text-red-600">❌ TIDAK VALID</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-red-400"></i>
+                <div class="bg-red-100 p-6 rounded-xl text-center border-2 border-red-400 w-full">
+                  <i data-lucide="x-circle" class="w-12 h-12 mx-auto mb-4 text-red-600"></i>
+                  <div class="font-bold text-red-900">Tampilkan Error</div>
+                  <div class="text-sm text-red-700 mt-2">Kredensial salah</div>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center space-y-6">
+                <div class="text-sm font-bold text-green-600">✓ VALID</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-green-400"></i>
+                <div class="bg-green-100 p-6 rounded-xl text-center border-2 border-green-400 w-full">
+                  <i data-lucide="check-circle-2" class="w-12 h-12 mx-auto mb-4 text-green-600"></i>
+                  <div class="font-bold text-green-900">Generate Session</div>
+                  <div class="text-sm text-green-700 mt-2">Buat token autentikasi</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400">
+              <div class="font-bold text-yellow-900 text-lg">Routing ke Dashboard</div>
+              <div class="text-sm text-yellow-800 mt-2">Berdasarkan role pengguna</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+              <div class="flex flex-col items-center space-y-3">
+                <i data-lucide="arrow-down" class="w-6 h-6 text-blue-500"></i>
+                <div class="bg-blue-600 text-white py-4 px-6 rounded-lg text-center font-semibold w-full">
+                  Dashboard Mahasiswa
+                </div>
+              </div>
+              <div class="flex flex-col items-center space-y-3">
+                <i data-lucide="arrow-down" class="w-6 h-6 text-green-500"></i>
+                <div class="bg-green-600 text-white py-4 px-6 rounded-lg text-center font-semibold w-full">
+                  Dashboard Dosen
+                </div>
+              </div>
+              <div class="flex flex-col items-center space-y-3">
+                <i data-lucide="arrow-down" class="w-6 h-6 text-purple-500"></i>
+                <div class="bg-purple-600 text-white py-4 px-6 rounded-lg text-center font-semibold w-full">
+                  Dashboard BAAK
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center mt-12">
+              <div class="bg-red-500 text-white px-10 py-4 rounded-full font-bold text-lg shadow-lg">
+                END
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+        <!-- Tab: Mahasiswa (Absensi + Izin) -->
+    <section id="student" class="tab-content">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900">Flowchart 3: Proses Absensi Mahasiswa</h2>
+            <p class="text-sm text-gray-500 mt-1">Alur lengkap absensi mandiri beserta pengajuan izin absen</p>
+          </div>
+          <button class="bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-gray-800 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Export PNG
+          </button>
+        </div>
+
+        <div class="p-8">
+          <div class="max-w-4xl mx-auto space-y-8">
+
+            <!-- START -->
+            <div class="flex justify-center">
+              <div class="bg-green-500 text-white px-12 py-4 rounded-full font-bold text-lg shadow-lg">
+                START - Mahasiswa Login
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <!-- Dashboard Mahasiswa -->
+            <div class="bg-blue-100 p-6 rounded-xl text-center border border-blue-200">
+              <i data-lucide="user" class="w-10 h-10 mx-auto mb-4 text-blue-600"></i>
+              <div class="font-bold text-blue-900 text-lg">Dashboard Mahasiswa</div>
+              <div class="text-sm text-gray-700 mt-2">Tampilkan jadwal kelas & status kehadiran</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <!-- Decision: Hadir Fisik atau Izin? -->
+            <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400 shadow-md">
+              <i data-lucide="help-circle" class="w-10 h-10 mx-auto mb-4 text-yellow-600"></i>
+              <div class="font-bold text-yellow-900 text-lg">Mahasiswa Akan Hadir Fisik?</div>
+            </div>
+
+            <!-- Cabang Utama: Hadir Fisik vs Izin -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
+
+              <!-- JALUR 1: HADIR FISIK (Absensi Normal) -->
+              <div class="space-y-8 border-r-2 border-dashed border-gray-300 pr-8">
+
+                <div class="text-center">
+                  <div class="inline-block bg-blue-600 text-white px-6 py-2 rounded-full font-semibold">
+                    JALUR ABSENSI MANDIRI
+                  </div>
+                </div>
+
+                <!-- Klik Cek Lokasi -->
+                <div class="bg-blue-100 p-6 rounded-xl text-center border border-blue-200">
+                  <i data-lucide="map-pin" class="w-10 h-10 mx-auto mb-4 text-blue-600"></i>
+                  <div class="font-bold text-blue-900 text-lg">Klik "Cek Lokasi"</div>
+                  <div class="text-sm text-gray-700 mt-2">Request GPS coordinates</div>
+                </div>
+
+                <div class="flex justify-center">
+                  <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                </div>
+
+                <!-- Validasi Geo-fence -->
+                <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400">
+                  <div class="font-bold text-yellow-900 text-lg">Validasi Geo-fence</div>
+                  <div class="text-sm text-gray-700 mt-2">Apakah di dalam radius kampus?</div>
+                </div>
+
+                <!-- Branch GPS -->
+                <div class="grid grid-cols-2 gap-8 mt-6">
+                  <div class="flex flex-col items-center">
+                    <div class="text-sm font-bold text-red-600 mb-2">❌ Di Luar Kampus</div>
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-red-400"></i>
+                    <div class="bg-red-100 p-5 rounded-lg text-center border-2 border-red-400">
+                      <i data-lucide="x-circle" class="w-8 h-8 mx-auto mb-2 text-red-600"></i>
+                      <div class="font-bold text-red-900">Tolak Absensi</div>
+                      <div class="text-xs text-red-700">"Lokasi tidak valid"</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <div class="text-sm font-bold text-green-600 mb-2">✓ Di Dalam Kampus</div>
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-green-400"></i>
+                    <div class="bg-green-100 p-5 rounded-lg text-center border-2 border-green-400">
+                      <div class="font-bold text-green-900">Lanjut Validasi Jaringan</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-center mt-8">
+                  <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                </div>
+
+                <!-- Validasi Jaringan -->
+                <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400">
+                  <i data-lucide="wifi" class="w-10 h-10 mx-auto mb-4 text-yellow-600"></i>
+                  <div class="font-bold text-yellow-900 text-lg">Validasi Jaringan</div>
+                  <div class="text-sm text-gray-700 mt-2">Terhubung ke WiFi kampus?</div>
+                </div>
+
+                <!-- Branch WiFi -->
+                <div class="grid grid-cols-2 gap-8 mt-6">
+                  <div class="flex flex-col items-center">
+                    <div class="text-sm font-bold text-red-600 mb-2">❌ Tidak Terhubung</div>
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-red-400"></i>
+                    <div class="bg-red-100 p-5 rounded-lg text-center border-2 border-red-400">
+                      <i data-lucide="x-circle" class="w-8 h-8 mx-auto mb-2 text-red-600"></i>
+                      <div class="font-bold text-red-900">Tolak Absensi</div>
+                      <div class="text-xs text-red-700">"Hubungkan WiFi kampus"</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <div class="text-sm font-bold text-green-600 mb-2">✓ Terhubung</div>
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-green-400"></i>
+                    <div class="bg-green-100 p-5 rounded-lg text-center border-2 border-green-400">
+                      <div class="font-bold text-green-900">Tombol Absen Aktif</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-center mt-8">
+                  <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                </div>
+
+                <!-- Tandai Hadir → Database → Evaluasi Waktu → Notifikasi -->
+                <div class="space-y-8">
+                  <div class="bg-blue-100 p-6 rounded-xl text-center border border-blue-200">
+                    <i data-lucide="check-circle-2" class="w-10 h-10 mx-auto mb-4 text-blue-600"></i>
+                    <div class="font-bold text-blue-900 text-lg">Klik "Tandai Hadir"</div>
+                  </div>
+
+                  <div class="flex justify-center">
+                    <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                  </div>
+
+                  <div class="bg-purple-100 p-6 rounded-xl text-center border border-purple-200">
+                    <i data-lucide="database" class="w-10 h-10 mx-auto mb-4 text-purple-600"></i>
+                    <div class="font-bold text-purple-900 text-lg">Simpan ke Database</div>
+                    <div class="text-sm text-gray-700 mt-2">NIM, Mata Kuliah, Waktu, Koordinat, SSID</div>
+                  </div>
+
+                  <div class="flex justify-center">
+                    <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                  </div>
+
+                  <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400">
+                    <i data-lucide="clock" class="w-10 h-10 mx-auto mb-4 text-yellow-600"></i>
+                    <div class="font-bold text-yellow-900 text-lg">Evaluasi Waktu</div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-4 mt-6">
+                    <div class="bg-green-100 py-4 rounded-lg border-2 border-green-400 text-center">
+                      <div class="font-bold text-green-900">HADIR</div>
+                      <div class="text-xs text-green-700 mt-1">Tepat waktu</div>
+                    </div>
+                    <div class="bg-yellow-100 py-4 rounded-lg border-2 border-yellow-400 text-center">
+                      <div class="font-bold text-yellow-900">TERLAMBAT</div>
+                      <div class="text-xs text-yellow-700 mt-1">&lt;15 menit</div>
+                    </div>
+                    <div class="bg-red-100 py-4 rounded-lg border-2 border-red-400 text-center">
+                      <div class="font-bold text-red-900">TIDAK HADIR</div>
+                      <div class="text-xs text-red-700 mt-1">&gt;15 menit</div>
+                    </div>
+                  </div>
+
+                  <div class="flex justify-center mt-8">
+                    <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                  </div>
+
+                  <div class="bg-green-100 p-6 rounded-xl text-center border-2 border-green-400">
+                    <i data-lucide="check-circle-2" class="w-12 h-12 mx-auto mb-4 text-green-600"></i>
+                    <div class="font-bold text-green-900 text-lg">Notifikasi Sukses</div>
+                    <div class="text-sm text-green-700 mt-2">"Absensi berhasil dicatat!"</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- JALUR 2: PENGAJUAN IZIN -->
+              <div class="space-y-8 pl-8">
+
+                <div class="text-center">
+                  <div class="inline-block bg-orange-600 text-white px-6 py-2 rounded-full font-semibold">
+                    JALUR PENGAJUAN IZIN
+                  </div>
+                </div>
+
+                <div class="bg-orange-100 p-6 rounded-xl text-center border-2 border-orange-400">
+                  <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-4 text-orange-600"></i>
+                  <div class="font-bold text-orange-900 text-lg">Ajukan Izin Absen</div>
+                  <div class="text-sm text-orange-800 mt-2">
+                    Upload surat dokter / keterangan resmi / alasan lainnya
+                  </div>
+                </div>
+
+                <div class="flex justify-center">
+                  <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                </div>
+
+                <div class="bg-yellow-100 p-6 rounded-xl text-center border-2 border-yellow-400">
+                  <i data-lucide="clock" class="w-10 h-10 mx-auto mb-4 text-yellow-600"></i>
+                  <div class="font-bold text-yellow-900 text-lg">Menunggu Verifikasi</div>
+                  <div class="text-sm text-gray-700 mt-2">Dosen / BAAK meninjau pengajuan</div>
+                </div>
+
+                <!-- Branch Izin: Disetujui / Ditolak -->
+                <div class="grid grid-cols-2 gap-8 mt-6">
+                  <div class="flex flex-col items-center">
+                    <div class="text-sm font-bold text-red-600 mb-2">❌ DITOLAK</div>
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-red-400"></i>
+                    <div class="bg-red-100 p-5 rounded-lg text-center border-2 border-red-400">
+                      <i data-lucide="x-circle" class="w-8 h-8 mx-auto mb-2 text-red-600"></i>
+                      <div class="font-bold text-red-900">Status: TIDAK HADIR</div>
+                      <div class="text-xs text-red-700 mt-1">Alasan penolakan dikirim</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <div class="text-sm font-bold text-green-600 mb-2">✓ DISETUJUI</div>
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-green-400"></i>
+                    <div class="bg-green-100 p-5 rounded-lg text-center border-2 border-green-400">
+                      <i data-lucide="check-circle-2" class="w-8 h-8 mx-auto mb-2 text-green-600"></i>
+                      <div class="font-bold text-green-900">Status: IZIN</div>
+                      <div class="text-xs text-green-700 mt-1">Kehadiran sah dengan catatan</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-center mt-8">
+                  <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                </div>
+
+                <div class="bg-green-100 p-6 rounded-xl text-center border-2 border-green-400">
+                  <i data-lucide="bell" class="w-10 h-10 mx-auto mb-4 text-green-600"></i>
+                  <div class="font-bold text-green-900 text-lg">Notifikasi Hasil Izin</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Update Real-time & END (bersama untuk kedua jalur) -->
+            <div class="flex justify-center mt-12">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <div class="bg-blue-100 p-6 rounded-xl text-center border border-blue-200">
+              <div class="font-bold text-blue-900 text-lg">Update Dashboard Real-time</div>
+              <div class="text-sm text-gray-700 mt-2">Sinkron status ke Dosen & BAAK</div>
+            </div>
+
+            <div class="flex justify-center mt-12">
+              <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            </div>
+
+            <div class="flex justify-center">
+              <div class="bg-red-500 text-white px-12 py-4 rounded-full font-bold text-lg shadow-lg">
+                END
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Tab: Dosen (Monitoring + Verifikasi Izin) -->
+<section id="lecturer" class="tab-content">
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-900">Flowchart 4: Monitoring & Verifikasi Izin oleh Dosen</h2>
+        <p class="text-sm text-gray-500 mt-1">Alur monitoring kehadiran real-time dan penanganan pengajuan izin mahasiswa</p>
+      </div>
+      <button class="bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-gray-800 transition">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        Export PNG
+      </button>
+    </div>
+
+    <div class="p-8">
+      <div class="max-w-5xl mx-auto space-y-10">
+
+        <!-- START -->
+        <div class="flex justify-center">
+          <div class="bg-green-500 text-white px-12 py-5 rounded-full font-bold text-xl shadow-xl">
+            START - Dosen Login
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Dashboard Dosen -->
+        <div class="bg-gradient-to-r from-green-100 to-emerald-100 p-8 rounded-2xl text-center border-2 border-green-200 shadow-lg">
+          <i data-lucide="users" class="w-16 h-16 mx-auto mb-6 text-green-600"></i>
+          <div class="font-bold text-2xl text-green-900 mb-3">Dashboard Dosen</div>
+          <div class="text-lg text-gray-700 mb-6">Pilih mata kuliah & kelas yang sedang berlangsung</div>
+          <div class="flex flex-wrap gap-4 justify-center text-sm font-medium">
+            <span class="bg-green-200 px-5 py-2 rounded-full text-green-800">Monitoring Absen</span>
+            <span class="bg-orange-200 px-5 py-2 rounded-full text-orange-800">Verifikasi Izin</span>
+          </div>
+        </div>
+
+        <!-- SPLIT: 2 Jalur Utama -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mt-12">
+
+          <!-- JALUR KIRI: MONITORING ABSENSI NORMAL -->
+          <div class="space-y-10">
+
+            <div class="flex justify-center">
+              <div class="bg-green-100 w-24 h-24 rounded-full flex items-center justify-center border-4 border-green-400 shadow-xl">
+                <i data-lucide="bar-chart-3" class="w-12 h-12 text-green-600"></i>
+              </div>
+            </div>
+
+            <!-- Tampilkan Data Real-time -->
+            <div class="bg-green-100 p-8 rounded-2xl text-center border-2 border-green-300 shadow-md">
+              <i data-lucide="refresh-cw" class="w-14 h-14 mx-auto mb-5 text-green-600 animate-spin-slow"></i>
+              <div class="font-bold text-2xl text-green-900 mb-3">Data Kehadiran Real-time</div>
+              <div class="text-base text-gray-700">Daftar mahasiswa + status otomatis (GPS + WiFi)</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Statistik Kehadiran (termasuk IZIN) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="bg-green-50 p-5 rounded-xl text-center border-4 border-green-300 shadow-md">
+                <i data-lucide="check-circle-2" class="w-12 h-12 mx-auto mb-3 text-green-600"></i>
+                <div class="font-bold text-2xl text-green-800">28</div>
+                <div class="text-sm text-green-700 mt-1">Hadir</div>
+              </div>
+              <div class="bg-yellow-50 p-5 rounded-xl text-center border-4 border-yellow-300 shadow-md">
+                <i data-lucide="alert-circle" class="w-12 h-12 mx-auto mb-3 text-yellow-600"></i>
+                <div class="font-bold text-2xl text-yellow-800">2</div>
+                <div class="text-sm text-yellow-700 mt-1">Terlambat</div>
+              </div>
+              <div class="bg-orange-50 p-5 rounded-xl text-center border-4 border-orange-300 shadow-md">
+                <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-3 text-orange-600"></i>
+                <div class="font-bold text-2xl text-orange-800">3</div>
+                <div class="text-sm text-orange-700 mt-1">Menunggu Izin</div>
+              </div>
+              <div class="bg-red-50 p-5 rounded-xl text-center border-4 border-red-300 shadow-md">
+                <i data-lucide="x-circle" class="w-12 h-12 mx-auto mb-3 text-red-600"></i>
+                <div class="font-bold text-2xl text-red-800">1</div>
+                <div class="text-sm text-red-700 mt-1">Tidak Hadir</div>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Detail Mahasiswa -->
+            <div class="bg-blue-100 p-7 rounded-xl text-center border-2 border-blue-300">
+              <i data-lucide="search" class="w-14 h-14 mx-auto mb-5 text-blue-600"></i>
+              <div class="font-bold text-xl text-blue-900 mb-3">Lihat Detail Mahasiswa</div>
+              <div class="text-sm text-gray-700">NIM, Waktu, GPS, SSID, Foto bukti (jika ada)</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Koreksi Manual? -->
+            <div class="bg-yellow-100 p-7 rounded-xl text-center border-4 border-yellow-400 shadow-lg">
+              <i data-lucide="edit" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+              <div class="font-bold text-xl text-yellow-900 mb-3">Perlu Koreksi Manual?</div>
+              <div class="text-sm text-gray-700">Kesalahan GPS/WiFi atau kasus khusus</div>
+            </div>
+
+            <!-- Branch Koreksi -->
+            <div class="grid grid-cols-2 gap-10 mt-6">
+              <div class="flex flex-col items-center space-y-4">
+                <div class="text-sm font-bold text-gray-600">Tidak</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+                <div class="bg-gray-100 p-5 rounded-xl text-center w-full">
+                  <div class="font-bold text-gray-800">Lanjut Visualisasi</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center space-y-4">
+                <div class="text-sm font-bold text-orange-600">Ya</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-orange-400"></i>
+                <div class="bg-orange-100 p-5 rounded-xl text-center border-2 border-orange-400 w-full shadow-md">
+                  <i data-lucide="alert-triangle" class="w-10 h-10 mx-auto mb-3 text-orange-600"></i>
+                  <div class="font-bold text-orange-900">Edit Status Manual</div>
+                  <div class="text-xs text-orange-700 mt-2">Ubah ke Hadir/Terlambat + catatan</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- JALUR KANAN: VERIFIKASI IZIN MAHASISWA -->
+          <div class="space-y-10">
+
+            <div class="flex justify-center">
+              <div class="bg-orange-100 w-24 h-24 rounded-full flex items-center justify-center border-4 border-orange-400 shadow-xl">
+                <i data-lucide="mail" class="w-12 h-12 text-orange-600"></i>
+              </div>
+            </div>
+
+            <!-- Notifikasi Pengajuan Izin -->
+            <div class="bg-orange-100 p-8 rounded-2xl text-center border-2 border-orange-300 shadow-lg">
+              <i data-lucide="bell-ring" class="w-14 h-14 mx-auto mb-5 text-orange-600"></i>
+              <div class="font-bold text-2xl text-orange-900 mb-3">Notifikasi Pengajuan Izin</div>
+              <div class="text-base text-gray-700">Push notif + daftar izin baru di sidebar</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Buka Detail Izin -->
+            <div class="bg-purple-100 p-7 rounded-xl text-center border-2 border-purple-300">
+              <i data-lucide="folder-open" class="w-14 h-14 mx-auto mb-5 text-purple-600"></i>
+              <div class="font-bold text-xl text-purple-900 mb-3">Buka Detail Pengajuan</div>
+              <div class="text-sm text-gray-700">Lihat: Alasan, Lampiran (surat dokter, dll), Tanggal</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Decision: Setujui / Tolak -->
+            <div class="bg-yellow-100 p-8 rounded-2xl text-center border-4 border-yellow-400 shadow-xl">
+              <i data-lucide="scale" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+              <div class="font-bold text-2xl text-yellow-900 mb-4">Verifikasi Izin</div>
+              <div class="text-base text-gray-800 font-semibold">Setujui atau Tolak?</div>
+            </div>
+
+            <!-- Branch Verifikasi -->
+            <div class="grid grid-cols-2 gap-10 mt-6">
+              <div class="flex flex-col items-center space-y-4">
+                <div class="text-sm font-bold text-red-600">TOLAK</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-red-400"></i>
+                <div class="bg-red-100 p-6 rounded-xl text-center border-2 border-red-400 w-full shadow-md">
+                  <i data-lucide="x-circle" class="w-12 h-12 mx-auto mb-4 text-red-600"></i>
+                  <div class="font-bold text-red-900">Status: TIDAK HADIR</div>
+                  <div class="text-xs text-red-700 mt-2">Kirim alasan penolakan ke mahasiswa</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center space-y-4">
+                <div class="text-sm font-bold text-green-600">SETUJUI</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-green-400"></i>
+                <div class="bg-green-100 p-6 rounded-xl text-center border-2 border-green-400 w-full shadow-md">
+                  <i data-lucide="check-circle-2" class="w-12 h-12 mx-auto mb-4 text-green-600"></i>
+                  <div class="font-bold text-green-900">Status: IZIN</div>
+                  <div class="text-xs text-green-700 mt-2">Kehadiran sah dengan catatan</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center mt-8">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Notifikasi ke Mahasiswa -->
+            <div class="bg-indigo-100 p-7 rounded-xl text-center border-2 border-indigo-300">
+              <i data-lucide="send" class="w-14 h-14 mx-auto mb-5 text-indigo-600"></i>
+              <div class="font-bold text-xl text-indigo-900 mb-3">Kirim Notifikasi</div>
+              <div class="text-sm text-gray-700">Update status izin ke mahasiswa (push + in-app)</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- MERGE: Visualisasi & Export (kedua jalur bertemu) -->
+        <div class="flex justify-center mt-16">
+          <i data-lucide="chevron-down" class="w-12 h-12 text-gray-400"></i>
+        </div>
+
+        <div class="bg-gradient-to-r from-teal-100 to-cyan-100 p-8 rounded-2xl text-center border-2 border-teal-300 shadow-xl">
+          <i data-lucide="trending-up" class="w-16 h-16 mx-auto mb-6 text-teal-600"></i>
+          <div class="font-bold text-2xl text-teal-900 mb-4">Visualisasi & Analitik</div>
+          <div class="text-lg text-gray-700">Grafik tren kehadiran, perbandingan kelas, rekap bulanan</div>
+        </div>
+
+        <div class="flex justify-center mt-10">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Export Rekap? -->
+        <div class="bg-yellow-100 p-8 rounded-2xl text-center border-4 border-yellow-400 shadow-lg">
+          <i data-lucide="file-spreadsheet" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+          <div class="font-bold text-2xl text-yellow-900 mb-4">Ekspor Rekap Kehadiran?</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8 max-w-3xl mx-auto">
+          <div class="flex flex-col items-center space-y-4">
+            <div class="text-sm font-bold text-gray-600">Tidak</div>
+            <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+            <div class="bg-gray-100 p-6 rounded-xl text-center w-full">
+              <div class="font-bold text-gray-800 text-lg">Selesai Monitoring</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center space-y-4">
+            <div class="text-sm font-bold text-blue-600">Ya</div>
+            <i data-lucide="chevron-down" class="w-8 h-8 text-blue-400"></i>
+            <div class="bg-blue-100 p-6 rounded-xl text-center border-2 border-blue-400 w-full shadow-md">
+              <i data-lucide="download" class="w-12 h-12 mx-auto mb-4 text-blue-600"></i>
+              <div class="font-bold text-blue-900 text-lg">Export Excel / PDF</div>
+              <div class="text-xs text-blue-700 mt-2">Format resmi untuk laporan akademik</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- END -->
+        <div class="flex justify-center mt-16">
+          <i data-lucide="chevron-down" class="w-12 h-12 text-gray-400"></i>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-16 py-6 rounded-full font-bold text-2xl shadow-2xl border-4 border-gray-700 tracking-wider">
+            END - Monitoring & Verifikasi Selesai
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Tab: BAAK (Administrasi & Pelaporan + Verifikasi Izin) -->
+<section id="admin" class="tab-content">
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-900">Flowchart 5: Pelaporan & Administrasi BAAK</h2>
+        <p class="text-sm text-gray-500 mt-1">Alur pembuatan laporan, sinkronisasi SIAKAD, dan pengawasan izin mahasiswa</p>
+      </div>
+      <button class="bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-gray-800 transition">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        Export PNG
+      </button>
+    </div>
+
+    <div class="p-8">
+      <div class="max-w-5xl mx-auto space-y-10">
+
+        <!-- START -->
+        <div class="flex justify-center">
+          <div class="bg-green-500 text-white px-12 py-5 rounded-full font-bold text-xl shadow-xl">
+            START - Admin BAAK Login
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Dashboard BAAK -->
+        <div class="bg-gradient-to-r from-purple-100 to-indigo-100 p-10 rounded-2xl text-center border-2 border-purple-200 shadow-xl">
+          <i data-lucide="bar-chart-3" class="w-20 h-20 mx-auto mb-6 text-purple-600"></i>
+          <div class="font-bold text-3xl text-purple-900 mb-4">Dashboard Administrasi BAAK</div>
+          <div class="text-lg text-gray-700 mb-6">Overview statistik kehadiran seluruh kampus</div>
+          <div class="flex flex-wrap gap-4 justify-center text-sm font-medium">
+            <span class="bg-purple-200 px-6 py-3 rounded-full text-purple-800">Laporan & Rekap</span>
+            <span class="bg-orange-200 px-6 py-3 rounded-full text-orange-800">Pengajuan Izin</span>
+            <span class="bg-teal-200 px-6 py-3 rounded-full text-teal-800">Sinkronisasi SIAKAD</span>
+          </div>
+        </div>
+
+        <!-- SPLIT: 3 Jalur Utama -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mt-12">
+
+          <!-- JALUR 1: LAPORAN & REKAP (Kiri) -->
+          <div class="space-y-10">
+
+            <div class="flex justify-center">
+              <div class="bg-purple-100 w-24 h-24 rounded-full flex items-center justify-center border-4 border-purple-400 shadow-xl">
+                <i data-lucide="file-text" class="w-12 h-12 text-purple-600"></i>
+              </div>
+            </div>
+
+            <!-- Pilih Tipe Laporan -->
+            <div class="bg-purple-100 p-8 rounded-2xl text-center border-2 border-purple-300 shadow-md">
+              <i data-lucide="calendar" class="w-14 h-14 mx-auto mb-5 text-purple-600"></i>
+              <div class="font-bold text-2xl text-purple-900 mb-3">Pilih Tipe Laporan</div>
+              <div class="text-base text-gray-700">Harian • Mingguan • Bulanan • Semester</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Filter Data -->
+            <div class="bg-indigo-100 p-7 rounded-xl text-center border-2 border-indigo-300">
+              <i data-lucide="filter" class="w-14 h-14 mx-auto mb-5 text-indigo-600"></i>
+              <div class="font-bold text-xl text-indigo-900 mb-3">Terapkan Filter</div>
+              <div class="text-sm text-gray-700">Program Studi • Mata Kuliah • Tanggal • Kelas</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Query & Proses Data -->
+            <div class="bg-gray-800 text-white p-8 rounded-2xl text-center shadow-lg">
+              <i data-lucide="database" class="w-14 h-14 mx-auto mb-5 text-gray-300"></i>
+              <div class="font-bold text-2xl mb-3">Query & Agregasi Data</div>
+              <div class="text-base text-gray-300">Hitung persentase, tren, dan statistik lengkap</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Visualisasi Laporan -->
+            <div class="bg-purple-100 p-8 rounded-2xl text-center border-2 border-purple-300 shadow-md">
+              <i data-lucide="trending-up" class="w-14 h-14 mx-auto mb-5 text-purple-600"></i>
+              <div class="font-bold text-2xl text-purple-900 mb-3">Visualisasi Analitik</div>
+              <div class="text-base text-gray-700">Grafik batang, pie chart, heatmap kehadiran</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Export Laporan -->
+            <div class="bg-blue-100 p-7 rounded-xl text-center border-4 border-blue-400 shadow-xl">
+              <i data-lucide="download" class="w-14 h-14 mx-auto mb-5 text-blue-600"></i>
+              <div class="font-bold text-xl text-blue-900 mb-3">Export Laporan</div>
+              <div class="text-sm text-gray-700">Excel • PDF • Format resmi rektorat</div>
+            </div>
+
+          </div>
+
+          <!-- JALUR 2: VERIFIKASI IZIN (Tengah) -->
+          <div class="space-y-10">
+
+            <div class="flex justify-center">
+              <div class="bg-orange-100 w-24 h-24 rounded-full flex items-center justify-center border-4 border-orange-400 shadow-xl">
+                <i data-lucide="alert-triangle" class="w-12 h-12 text-orange-600"></i>
+              </div>
+            </div>
+
+            <!-- Daftar Pengajuan Izin -->
+            <div class="bg-orange-100 p-8 rounded-2xl text-center border-2 border-orange-300 shadow-lg">
+              <i data-lucide="mail" class="w-14 h-14 mx-auto mb-5 text-orange-600"></i>
+              <div class="font-bold text-2xl text-orange-900 mb-3">Daftar Pengajuan Izin</div>
+              <div class="text-base text-gray-700">Semua izin (termasuk yang belum ditangani dosen)</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Filter & Prioritas -->
+            <div class="bg-yellow-100 p-7 rounded-xl text-center border-2 border-yellow-400 shadow-md">
+              <i data-lucide="clock" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+              <div class="font-bold text-xl text-yellow-900 mb-3">Prioritas Verifikasi</div>
+              <div class="text-sm text-gray-700">Menunggu >24 jam • Lampiran lengkap • Kasus khusus</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Review Detail Izin -->
+            <div class="bg-purple-100 p-8 rounded-2xl text-center border-2 border-purple-300">
+              <i data-lucide="folder-open" class="w-14 h-14 mx-auto mb-5 text-purple-600"></i>
+              <div class="font-bold text-2xl text-purple-900 mb-3">Review Detail Izin</div>
+              <div class="text-base text-gray-700">Lihat lampiran, catatan dosen, riwayat</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Decision BAAK (Override) -->
+            <div class="bg-gradient-to-r from-red-100 to-green-100 p-8 rounded-2xl text-center border-4 border-yellow-500 shadow-xl">
+              <i data-lucide="gavel" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+              <div class="font-bold text-2xl text-yellow-900 mb-4">Keputusan Final BAAK</div>
+              <div class="text-base font-semibold text-gray-800">Override keputusan dosen jika diperlukan</div>
+            </div>
+
+            <!-- Branch Keputusan -->
+            <div class="grid grid-cols-2 gap-8 mt-6">
+              <div class="flex flex-col items-center space-y-4">
+                <div class="text-sm font-bold text-red-600">TOLAK / REVISI</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-red-400"></i>
+                <div class="bg-red-100 p-6 rounded-xl text-center border-2 border-red-400 w-full">
+                  <i data-lucide="x-circle" class="w-12 h-12 mx-auto mb-4 text-red-600"></i>
+                  <div class="font-bold text-red-900">Status: TIDAK HADIR</div>
+                  <div class="text-xs text-red-700 mt-2">Kirim pemberitahuan resmi</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center space-y-4">
+                <div class="text-sm font-bold text-green-600">SETUJUI (Override)</div>
+                <i data-lucide="chevron-down" class="w-8 h-8 text-green-400"></i>
+                <div class="bg-green-100 p-6 rounded-xl text-center border-2 border-green-400 w-full">
+                  <i data-lucide="check-circle-2" class="w-12 h-12 mx-auto mb-4 text-green-600"></i>
+                  <div class="font-bold text-green-900">Status: IZIN RESMI</div>
+                  <div class="text-xs text-green-700 mt-2">Catatan BAAK tercantum</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- JALUR 3: SINKRONISASI SIAKAD (Kanan) -->
+          <div class="space-y-10">
+
+            <div class="flex justify-center">
+              <div class="bg-teal-100 w-24 h-24 rounded-full flex items-center justify-center border-4 border-teal-400 shadow-xl">
+                <i data-lucide="refresh-cw" class="w-12 h-12 text-teal-600"></i>
+              </div>
+            </div>
+
+            <!-- Trigger Sync -->
+            <div class="bg-teal-100 p-8 rounded-2xl text-center border-2 border-teal-300 shadow-lg">
+              <i data-lucide="database" class="w-14 h-14 mx-auto mb-5 text-teal-600"></i>
+              <div class="font-bold text-2xl text-teal-900 mb-3">Trigger Sinkronisasi</div>
+              <div class="text-base text-gray-700">Manual atau Jadwal Otomatis (setiap malam)</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Validasi Data Sync -->
+            <div class="bg-yellow-100 p-7 rounded-xl text-center border-2 border-yellow-400 shadow-md">
+              <i data-lucide="shield-check" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+              <div class="font-bold text-xl text-yellow-900 mb-3">Validasi Data</div>
+              <div class="text-sm text-gray-700">Cek integritas, duplikasi, format SIAKAD</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- API Call ke SIAKAD -->
+            <div class="bg-cyan-100 p-8 rounded-2xl text-center border-2 border-cyan-300">
+              <i data-lucide="send" class="w-14 h-14 mx-auto mb-5 text-cyan-600"></i>
+              <div class="font-bold text-2xl text-cyan-900 mb-3">Kirim ke SIAKAD</div>
+              <div class="text-base text-gray-700">REST API / Web Service resmi kampus</div>
+            </div>
+
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Response Handling -->
+            <div class="bg-gradient-to-r from-red-100 to-green-100 p-8 rounded-2xl text-center border-4 border-yellow-500 shadow-xl">
+              <i data-lucide="server" class="w-14 h-14 mx-auto mb-5 text-yellow-600"></i>
+              <div class="font-bold text-2xl text-yellow-900 mb-4">Response SIAKAD</div>
+              <div class="text-base font-semibold text-gray-800">Sukses / Gagal / Partial</div>
+            </div>
+
+            <div class="flex justify-center mt-6">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+            </div>
+
+            <!-- Log & Notifikasi -->
+            <div class="bg-indigo-100 p-7 rounded-xl text-center border-2 border-indigo-300">
+              <i data-lucide="file-check" class="w-14 h-14 mx-auto mb-5 text-indigo-600"></i>
+              <div class="font-bold text-xl text-indigo-900 mb-3">Log Sinkronisasi</div>
+              <div class="text-sm text-gray-700">Jumlah record, waktu, status detail</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- MERGE: Audit Trail & Selesai -->
+        <div class="flex justify-center mt-16">
+          <i data-lucide="chevron-down" class="w-12 h-12 text-gray-400"></i>
+        </div>
+
+        <div class="bg-gradient-to-r from-gray-100 to-gray-200 p-8 rounded-2xl text-center border-2 border-gray-400 shadow-xl">
+          <i data-lucide="file-clock" class="w-16 h-16 mx-auto mb-6 text-gray-600"></i>
+          <div class="font-bold text-2xl text-gray-800 mb-4">Catat Audit Trail</div>
+          <div class="text-lg text-gray-700">Log lengkap: siapa, kapan, aksi apa (laporan, izin, sync)</div>
+        </div>
+
+        <div class="flex justify-center mt-10">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <div class="bg-green-100 p-10 rounded-2xl text-center border-4 border-green-400 shadow-2xl">
+          <i data-lucide="check-circle-2" class="w-20 h-20 mx-auto mb-6 text-green-600"></i>
+          <div class="font-bold text-3xl text-green-900 mb-4">Proses Administrasi Selesai</div>
+          <div class="text-xl text-green-800">Notifikasi sukses dikirim ke semua pihak</div>
+        </div>
+
+        <!-- END -->
+        <div class="flex justify-center mt-16">
+          <i data-lucide="chevron-down" class="w-12 h-12 text-gray-400"></i>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-16 py-6 rounded-full font-bold text-2xl shadow-2xl border-4 border-gray-700 tracking-wider">
+            END - Semua Proses BAAK Selesai
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Tab: Integrasi SIAKAD -->
+<section id="integration" class="tab-content">
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-900">Flowchart 6: Integrasi dengan SIAKAD</h2>
+        <p class="text-sm text-gray-500 mt-1">Alur sinkronisasi data kehadiran ke Sistem Informasi Akademik Kampus</p>
+      </div>
+      <button class="bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-gray-800 transition">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        Export PNG
+      </button>
+    </div>
+
+    <div class="p-8">
+      <div class="max-w-4xl mx-auto space-y-10">
+
+        <!-- START -->
+        <div class="flex justify-center">
+          <div class="bg-green-500 text-white px-14 py-5 rounded-full font-bold text-xl shadow-xl">
+            START - Trigger Sinkronisasi
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Jenis Trigger -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-blue-100 p-8 rounded-2xl text-center border-2 border-blue-300 shadow-md">
+            <i data-lucide="clock" class="w-16 h-16 mx-auto mb-5 text-blue-600"></i>
+            <div class="font-bold text-xl text-blue-900 mb-2">Otomatis</div>
+            <div class="text-base text-gray-700">Setiap 1 jam / Cron Job</div>
+          </div>
+          <div class="bg-green-100 p-8 rounded-2xl text-center border-2 border-green-300 shadow-md">
+            <i data-lucide="zap" class="w-16 h-16 mx-auto mb-5 text-green-600"></i>
+            <div class="font-bold text-xl text-green-900 mb-2">Real-time</div>
+            <div class="text-base text-gray-700">Langsung setelah absen / izin disetujui</div>
+          </div>
+          <div class="bg-purple-100 p-8 rounded-2xl text-center border-2 border-purple-300 shadow-md">
+            <i data-lucide="hand" class="w-16 h-16 mx-auto mb-5 text-purple-600"></i>
+            <div class="font-bold text-xl text-purple-900 mb-2">Manual</div>
+            <div class="text-base text-gray-700">Dipicu oleh Admin BAAK</div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Kumpulkan Data Baru -->
+        <div class="bg-gradient-to-r from-cyan-100 to-blue-100 p-10 rounded-2xl text-center border-2 border-cyan-300 shadow-lg">
+          <i data-lucide="database" class="w-20 h-20 mx-auto mb-6 text-cyan-600"></i>
+          <div class="font-bold text-3xl text-cyan-900 mb-4">Kumpulkan Data Baru</div>
+          <div class="text-lg text-gray-700">Query semua record dengan sync_status = false</div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Validasi Data -->
+        <div class="bg-yellow-100 p-10 rounded-2xl text-center border-4 border-yellow-400 shadow-xl">
+          <i data-lucide="shield-check" class="w-20 h-20 mx-auto mb-6 text-yellow-600"></i>
+          <div class="font-bold text-3xl text-yellow-900 mb-4">Validasi Data</div>
+          <div class="text-lg text-gray-800">Cek kelengkapan, format, duplikasi, dan integritas</div>
+        </div>
+
+        <!-- Branch Validasi -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mt-12">
+          <!-- Data Tidak Valid -->
+          <div class="flex flex-col items-center space-y-8">
+            <div class="text-xl font-bold text-red-600">❌ Data Tidak Valid</div>
+            <i data-lucide="chevron-down" class="w-12 h-12 text-red-400"></i>
+            <div class="bg-red-100 p-10 rounded-2xl text-center border-4 border-red-400 shadow-lg w-full">
+              <i data-lucide="alert-octagon" class="w-20 h-20 mx-auto mb-6 text-red-600"></i>
+              <div class="font-bold text-2xl text-red-900 mb-4">Catat Error Log</div>
+              <div class="text-base text-red-800">
+                Simpan detail error + Notifikasi Admin BAAK (email & dashboard)
+              </div>
+            </div>
+            <div class="text-sm font-medium text-red-700 italic">Data tetap di queue untuk diperbaiki manual</div>
+          </div>
+
+          <!-- Data Valid -->
+          <div class="flex flex-col items-center space-y-8">
+            <div class="text-xl font-bold text-green-600">✓ Data Valid</div>
+            <i data-lucide="chevron-down" class="w-12 h-12 text-green-400"></i>
+            <div class="bg-green-100 p-10 rounded-2xl text-center border-4 border-green-400 shadow-lg w-full">
+              <i data-lucide="check-circle-2" class="w-20 h-20 mx-auto mb-6 text-green-600"></i>
+              <div class="font-bold text-2xl text-green-900 mb-4">Lanjut Transformasi</div>
+              <div class="text-base text-green-800">Data siap dikirim ke SIAKAD</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-12">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Transformasi Format -->
+        <div class="bg-indigo-100 p-10 rounded-2xl text-center border-2 border-indigo-300 shadow-lg">
+          <i data-lucide="arrow-left-right" class="w-20 h-20 mx-auto mb-6 text-indigo-600"></i>
+          <div class="font-bold text-3xl text-indigo-900 mb-4">Transformasi Format</div>
+          <div class="text-lg text-gray-700">Mapping field sesuai skema SIAKAD (NIM → NIDN, status kehadiran, dll)</div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Autentikasi API -->
+        <div class="bg-purple-100 p-10 rounded-2xl text-center border-2 border-purple-300 shadow-lg">
+          <i data-lucide="key" class="w-20 h-20 mx-auto mb-6 text-purple-600"></i>
+          <div class="font-bold text-3xl text-purple-900 mb-4">Autentikasi API SIAKAD</div>
+          <div class="text-lg text-gray-700">Generate OAuth2 / JWT Token menggunakan client credentials</div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Kirim Data -->
+        <div class="bg-gradient-to-r from-orange-100 to-red-100 p-10 rounded-2xl text-center border-4 border-orange-400 shadow-xl">
+          <i data-lucide="send" class="w-20 h-20 mx-auto mb-6 text-orange-600"></i>
+          <div class="font-bold text-3xl text-orange-900 mb-4">Kirim Data ke SIAKAD</div>
+          <div class="text-lg text-gray-800">POST /api/v1/absensi (batch atau per record)</div>
+        </div>
+
+        <div class="flex justify-center">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Response SIAKAD -->
+        <div class="bg-gradient-to-r from-yellow-100 to-amber-100 p-10 rounded-2xl text-center border-4 border-yellow-500 shadow-2xl">
+          <i data-lucide="server" class="w-20 h-20 mx-auto mb-6 text-yellow-600"></i>
+          <div class="font-bold text-3xl text-yellow-900 mb-4">Terima Response SIAKAD</div>
+          <div class="text-xl text-gray-800 font-bold">Status: Success / Failed / Partial</div>
+        </div>
+
+        <!-- Branch Response -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mt-12">
+          <!-- Gagal -->
+          <div class="flex flex-col items-center space-y-8">
+            <div class="text-xl font-bold text-red-600">❌ Gagal / Timeout</div>
+            <i data-lucide="chevron-down" class="w-12 h-12 text-red-400"></i>
+            <div class="bg-red-100 p-10 rounded-2xl text-center border-4 border-red-400 shadow-lg w-full">
+              <i data-lucide="rotate-cw" class="w-20 h-20 mx-auto mb-6 text-red-600"></i>
+              <div class="font-bold text-2xl text-red-900 mb-4">Masuk Retry Queue</div>
+              <div class="text-base text-red-800">
+                Coba ulang maksimal 3x dengan exponential backoff
+              </div>
+            </div>
+            <div class="flex justify-center">
+              <i data-lucide="chevron-down" class="w-10 h-10 text-red-400"></i>
+            </div>
+            <div class="bg-red-200 p-6 rounded-xl text-center border-2 border-red-500">
+              <i data-lucide="bell" class="w-12 h-12 mx-auto mb-3 text-red-600"></i>
+              <div class="font-bold text-red-900">Notifikasi Admin BAAK</div>
+              <div class="text-sm text-red-700 mt-2">Sync gagal — butuh intervensi manual</div>
+            </div>
+          </div>
+
+          <!-- Berhasil -->
+          <div class="flex flex-col items-center space-y-8">
+            <div class="text-xl font-bold text-green-600">✓ Berhasil</div>
+            <i data-lucide="chevron-down" class="w-12 h-12 text-green-400"></i>
+            <div class="bg-green-100 p-10 rounded-2xl text-center border-4 border-green-400 shadow-lg w-full">
+              <i data-lucide="check-circle-2" class="w-20 h-20 mx-auto mb-6 text-green-600"></i>
+              <div class="font-bold text-2xl text-green-900 mb-4">Update Status Lokal</div>
+              <div class="text-base text-green-800">
+                Set sync_status = true & sync_timestamp = now()
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-12">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Catat Log -->
+        <div class="bg-gradient-to-r from-purple-100 to-indigo-100 p-10 rounded-2xl text-center border-2 border-purple-300 shadow-xl">
+          <i data-lucide="file-check-2" class="w-20 h-20 mx-auto mb-6 text-purple-600"></i>
+          <div class="font-bold text-3xl text-purple-900 mb-4">Catat Log Sinkronisasi</div>
+          <div class="text-lg text-gray-700">Timestamp, jumlah record, status, response code, duration</div>
+        </div>
+
+        <div class="flex justify-center mt-12">
+          <i data-lucide="chevron-down" class="w-10 h-10 text-gray-400"></i>
+        </div>
+
+        <!-- Summary Hasil Sync -->
+        <div class="bg-gradient-to-r from-emerald-100 to-teal-100 p-10 rounded-2xl text-center border-4 border-emerald-400 shadow-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="space-y-3">
+              <div class="text-5xl font-bold text-emerald-600">98</div>
+              <div class="text-xl text-emerald-800 font-semibold">Record Berhasil</div>
+            </div>
+            <div class="space-y-3">
+              <div class="text-5xl font-bold text-red-600">2</div>
+              <div class="text-xl text-red-800 font-semibold">Gagal (Retry)</div>
+            </div>
+            <div class="space-y-3">
+              <div class="text-5xl font-bold text-blue-600">4.8s</div>
+              <div class="text-xl text-blue-800 font-semibold">Total Waktu</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- END -->
+        <div class="flex justify-center mt-16">
+          <i data-lucide="chevron-down" class="w-12 h-12 text-gray-400"></i>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-20 py-7 rounded-full font-bold text-3xl shadow-2xl border-4 border-gray-700 tracking-widest">
+            END - Sinkronisasi SIAKAD Selesai
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Placeholder untuk tab lainnya (bisa ditambahkan kemudian) -->
+    <section id="student" class="tab-content">
+      <div class="p-12 text-center text-gray-500">Flowchart Proses Absensi Mahasiswa akan ditambahkan di sini.</div>
+    </section>
+    
+    <section id="lecturer" class="tab-content">
+      <div class="p-12 text-center text-gray-500">Flowchart Monitoring Dosen akan ditambahkan di sini.</div>
+    </section>
+    <section id="admin" class="tab-content">
+      <div class="p-12 text-center text-gray-500">Flowchart Administrasi BAAK akan ditambahkan di sini.</div>
+    </section>
+    <section id="integration" class="tab-content">
+      <div class="p-12 text-center text-gray-500">Flowchart Integrasi SIAKAD akan ditambahkan di sini.</div>
+    </section>
+
+  </main>
+
+  <!-- Script -->
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      // Hide all tab contents
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      // Deactivate all buttons
+      document.querySelectorAll('.tabs-trigger').forEach(el => el.classList.remove('active'));
+      // Show selected tab
+      document.getElementById(tabId).classList.add('active');
+      document.getElementById('btn-' + tabId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
